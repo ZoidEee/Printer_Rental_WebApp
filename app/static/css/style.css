@@ -1,0 +1,19 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Default container for navbar and footer (5% margin) */
+.container {
+    max-width: 90%;
+}
+
+/* Override for the main content area */
+main.container {
+    max-width: 80%;
+}

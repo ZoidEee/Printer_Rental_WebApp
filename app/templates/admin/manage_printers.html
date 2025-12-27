@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Printers - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center my-4">
+        <h1>Manage Printers</h1>
+        <a href="{{ url_for('admin.add_printer') }}" class="btn btn-primary">Add New Printer</a>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Monthly Rate</th>
+                        <th>Quantity</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for printer in printers %}
+                    <tr>
+                        <td>{{ printer.id }}</td>
+                        <td>
+                            {% if printer.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/printers/' + printer.image_filename) }}" alt="{{ printer.name }}" style="height: 50px;">
+                            {% else %}
+                                <span class="text-muted">No Image</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ printer.name }}</td>
+                        <td>${{ "%.2f"|format(printer.rental_rate_per_month) }}</td>
+                        <td>{{ printer.quantity }}</td>
+                        <td>
+                            {% if printer.is_available %}
+                                <span class="badge bg-success">Yes</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin.edit_printer', printer_id=printer.id) }}" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                            <form action="{{ url_for('admin.delete_printer', printer_id=printer.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this printer?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

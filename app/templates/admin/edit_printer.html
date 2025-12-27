@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Printer - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Edit Printer</h1>
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Printer Details</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('admin.edit_printer', printer_id=printer.id) }}" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ form.brand.label(class="form-label") }}
+                            {{ form.brand(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.model.label(class="form-label") }}
+                            {{ form.model(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label") }}
+                            {{ form.description(class="form-control", rows=3) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.features.label(class="form-label") }}
+                            {{ form.features(class="form-control", rows=3) }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.monthly_rate.label(class="form-label") }}
+                                {{ form.monthly_rate(class="form-control") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.quantity.label(class="form-label") }}
+                                {{ form.quantity(class="form-control") }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            {{ form.image.label(class="form-label") }}
+                            {% if printer.image_filename %}
+                                <div class="mb-2">
+                                    <img src="{{ url_for('static', filename='uploads/printers/' + printer.image_filename) }}" alt="Current Image" style="height: 100px;">
+                                    <small class="text-muted d-block">Current Image</small>
+                                </div>
+                            {% endif %}
+                            {{ form.image(class="form-control") }}
+                        </div>
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary", value="Update Printer") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

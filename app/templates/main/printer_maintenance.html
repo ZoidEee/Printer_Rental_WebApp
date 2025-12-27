@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Printer Maintenance - Printer Rental{% endblock %}
+
+{% block content %}
+<div class="flex-grow-1">
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Expert Printer Maintenance</h1>
+            <p class="col-md-8 fs-4">Keep your printers in top condition with our professional maintenance services. We service all major brands of laser and inkjet printers.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Comprehensive Cleaning</h5>
+                    <p class="card-text">We perform a thorough cleaning of your printer's interior and exterior to remove dust, debris, and toner buildup, preventing jams and ensuring high-quality prints.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Detailed Inspection</h5>
+                    <p class="card-text">Our technicians inspect all critical components, including rollers, fusers, and print heads, to identify and address potential issues before they become major problems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Professional Repair</h5>
+                    <p class="card-text">From simple fixes to complex repairs, our team has the expertise to get your printer back up and running quickly. We use only high-quality replacement parts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-5">
+    <div class="card-body text-center">
+        <h5 class="card-title">Need to schedule a service?</h5>
+        <p class="card-text">Contact us today to schedule a maintenance appointment or to learn more about our service plans.</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Get a Quote</a>
+    </div>
+</div>
+{% endblock %}
