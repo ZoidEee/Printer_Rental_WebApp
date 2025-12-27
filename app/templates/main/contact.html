@@ -3,31 +3,78 @@
 {% block title %}Contact Us - Printer Rental{% endblock %}
 
 {% block content %}
-<div class="flex-grow-1 d-flex align-items-center justify-content-center">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title text-center">Send us a Message</h4>
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contact Information -->
+        <div class="col-md-5">
+            <div class="pe-md-4">
+                <h2 class="display-6 fw-bold mb-4">Get in Touch</h2>
+                <p class="lead text-muted mb-5">Have questions about our printers or services? We're here to help. Reach out to us using any of the methods below.</p>
+                
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                            <i class="bi bi-geo-alt-fill fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="fw-bold">Visit Us</h5>
+                        <p class="text-muted mb-0">123 Printer Lane<br>Tech District, NY 10001</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0">
+                        <div class="bg-success bg-opacity-10 p-3 rounded-circle text-success">
+                            <i class="bi bi-telephone-fill fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="fw-bold">Call Us</h5>
+                        <p class="text-muted mb-0">+1 (555) 123-4567<br>Mon-Fri, 9am-6pm</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0">
+                        <div class="bg-info bg-opacity-10 p-3 rounded-circle text-info">
+                            <i class="bi bi-envelope-fill fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="fw-bold">Email Us</h5>
+                        <p class="text-muted mb-0">info@printerrental.com<br>support@printerrental.com</p>
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('main.contact') }}">
-                    {{ form.hidden_tag() }}
-                    <div class="mb-3">
-                        {{ form.name.label(class="form-label") }}
-                        {{ form.name(class="form-control") }}
-                    </div>
-                    <div class="mb-3">
-                        {{ form.email.label(class="form-label") }}
-                        {{ form.email(class="form-control") }}
-                    </div>
-                    <div class="mb-3">
-                        {{ form.message.label(class="form-label") }}
-                        {{ form.message(class="form-control", rows=5) }}
-                    </div>
-                    <div class="d-grid">
-                        {{ form.submit(class="btn btn-primary") }}
-                    </div>
-                </form>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h3 class="card-title mb-4">Send us a Message</h3>
+                    <form method="POST" action="{{ url_for('main.contact') }}">
+                        {{ form.hidden_tag() }}
+                        <div class="row g-3">
+                            <div class="col-12">
+                                {{ form.name.label(class="form-label fw-bold") }}
+                                {{ form.name(class="form-control form-control-lg bg-light border-0", placeholder="Your Name") }}
+                            </div>
+                            <div class="col-12">
+                                {{ form.email.label(class="form-label fw-bold") }}
+                                {{ form.email(class="form-control form-control-lg bg-light border-0", placeholder="name@example.com") }}
+                            </div>
+                            <div class="col-12">
+                                {{ form.message.label(class="form-label fw-bold") }}
+                                {{ form.message(class="form-control form-control-lg bg-light border-0", rows=5, placeholder="How can we help you?") }}
+                            </div>
+                            <div class="col-12 mt-4">
+                                {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

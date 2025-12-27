@@ -3,47 +3,64 @@
 {% block title %}Printer Maintenance - Printer Rental{% endblock %}
 
 {% block content %}
-<div class="flex-grow-1">
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <div class="container-fluid py-5">
-            <h1 class="display-5 fw-bold">Expert Printer Maintenance</h1>
-            <p class="col-md-8 fs-4">Keep your printers in top condition with our professional maintenance services. We service all major brands of laser and inkjet printers.</p>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Comprehensive Cleaning</h5>
-                    <p class="card-text">We perform a thorough cleaning of your printer's interior and exterior to remove dust, debris, and toner buildup, preventing jams and ensuring high-quality prints.</p>
-                </div>
+<!-- Hero Section -->
+<div class="bg-dark text-white py-5 mb-5 rounded-3" style="background: linear-gradient(45deg, #212529 0%, #495057 100%);">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Expert Printer Maintenance</h1>
+                <p class="lead mb-4 text-light opacity-75">Keep your business running smoothly with our comprehensive repair and maintenance services. We service all major brands.</p>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg px-4">Schedule Service</a>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Detailed Inspection</h5>
-                    <p class="card-text">Our technicians inspect all critical components, including rollers, fusers, and print heads, to identify and address potential issues before they become major problems.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Professional Repair</h5>
-                    <p class="card-text">From simple fixes to complex repairs, our team has the expertise to get your printer back up and running quickly. We use only high-quality replacement parts.</p>
-                </div>
+            <div class="col-lg-4 text-center d-none d-lg-block">
+                <i class="bi bi-tools text-white opacity-25" style="font-size: 8rem;"></i>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mt-5">
-    <div class="card-body text-center">
-        <h5 class="card-title">Need to schedule a service?</h5>
-        <p class="card-text">Contact us today to schedule a maintenance appointment or to learn more about our service plans.</p>
-        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Get a Quote</a>
+<div class="container">
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-3 mb-3" style="width: 48px; height: 48px;">
+                        <i class="bi bi-stars fs-4"></i>
+                    </div>
+                    <h3 class="h5 fw-bold">Deep Cleaning</h3>
+                    <p class="text-muted mb-0">We perform a thorough cleaning of internal components to remove dust, toner, and debris that can cause jams and poor print quality.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-3 mb-3" style="width: 48px; height: 48px;">
+                        <i class="bi bi-search fs-4"></i>
+                    </div>
+                    <h3 class="h5 fw-bold">Diagnostic Inspection</h3>
+                    <p class="text-muted mb-0">Our technicians inspect rollers, fusers, and other critical parts to identify potential issues before they lead to costly breakdowns.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning rounded-3 mb-3" style="width: 48px; height: 48px;">
+                        <i class="bi bi-wrench fs-4"></i>
+                    </div>
+                    <h3 class="h5 fw-bold">Professional Repair</h3>
+                    <p class="text-muted mb-0">From paper jams to hardware failures, we have the expertise and parts to get your printer back online quickly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-light rounded-3 p-5 text-center border">
+        <h2 class="fw-bold mb-3">Preventative Maintenance Plans</h2>
+        <p class="text-muted mb-4 col-md-8 mx-auto">Avoid unexpected downtime with our scheduled maintenance plans. Tailored to your usage volume and printer models.</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-outline-dark btn-lg">Get a Quote</a>
     </div>
 </div>
 {% endblock %}

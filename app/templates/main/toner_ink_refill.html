@@ -3,36 +3,72 @@
 {% block title %}Toner/Ink Refill - Printer Rental{% endblock %}
 
 {% block content %}
-<div class="flex-grow-1">
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <div class="container-fluid py-5">
-            <h1 class="display-5 fw-bold">High-Quality Toner & Ink Refills</h1>
-            <p class="col-md-8 fs-4">Save money and reduce waste with our professional refill services. We use premium-quality inks and toners to ensure you get the best results from your printer.</p>
-        </div>
-    </div>
-
-    <div class="row align-items-center">
-        <div class="col-md-6">
-            <h2>Why Choose Our Refills?</h2>
-            <p>Our refill services are a cost-effective and environmentally friendly alternative to buying new cartridges. We guarantee our refills will meet or exceed the performance of original manufacturer cartridges.</p>
-            <ul>
-                <li><strong>Cost-Effective:</strong> Save up to 70% compared to buying new cartridges.</li>
-                <li><strong>Eco-Friendly:</strong> Help reduce plastic waste by reusing your existing cartridges.</li>
-                <li><strong>Quality Guaranteed:</strong> We use high-quality, machine-specific inks and toners for optimal performance.</li>
-                <li><strong>Fast Service:</strong> Most refills can be completed while you wait.</li>
-            </ul>
-        </div>
-        <div class="col-md-6">
-            <img src="https://via.placeholder.com/500x300" alt="Toner and Ink" class="img-fluid rounded">
+<!-- Hero Section -->
+<div class="bg-primary text-white py-5 mb-5 rounded-3" style="background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill">Eco-Friendly Choice</span>
+                <h1 class="display-4 fw-bold mb-3">Premium Toner & Ink Refills</h1>
+                <p class="lead mb-4 text-light opacity-75">Save up to 70% on printing costs without compromising on quality. Compatible with all major printer brands.</p>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-light btn-lg px-4 text-primary fw-bold">Order Refill</a>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block">
+                <i class="bi bi-droplet-half text-white opacity-25" style="font-size: 8rem;"></i>
+            </div>
         </div>
     </div>
 </div>
 
-<div class="card mt-5">
-    <div class="card-body text-center">
-        <h5 class="card-title">Ready to refill?</h5>
-        <p class="card-text">Visit our store or contact us to learn more about our toner and ink refill services.</p>
-        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Contact Us</a>
+<div class="container">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <h2 class="fw-bold mb-4">Why Choose Refills?</h2>
+            <div class="d-flex mb-4">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-piggy-bank fs-1 text-success"></i>
+                </div>
+                <div class="ms-3">
+                    <h4 class="fw-bold">Cost Effective</h4>
+                    <p class="text-muted">Refilling your cartridges costs significantly less than buying new ones, offering substantial savings for high-volume printing.</p>
+                </div>
+            </div>
+            <div class="d-flex mb-4">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-recycle fs-1 text-success"></i>
+                </div>
+                <div class="ms-3">
+                    <h4 class="fw-bold">Environmentally Friendly</h4>
+                    <p class="text-muted">Each refilled cartridge keeps plastic out of landfills. Join us in reducing electronic waste and promoting sustainability.</p>
+                </div>
+            </div>
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-award fs-1 text-success"></i>
+                </div>
+                <div class="ms-3">
+                    <h4 class="fw-bold">Quality Guaranteed</h4>
+                    <p class="text-muted">We use premium, machine-specific inks and toners that match OEM specifications for sharp text and vibrant colors.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-5 bg-light rounded-3 border text-center">
+                <h3 class="fw-bold mb-4">Supported Brands</h3>
+                <div class="row g-4 justify-content-center opacity-75">
+                    <div class="col-4 fw-bold fs-5 text-muted">HP</div>
+                    <div class="col-4 fw-bold fs-5 text-muted">Canon</div>
+                    <div class="col-4 fw-bold fs-5 text-muted">Epson</div>
+                    <div class="col-4 fw-bold fs-5 text-muted">Brother</div>
+                    <div class="col-4 fw-bold fs-5 text-muted">Samsung</div>
+                    <div class="col-4 fw-bold fs-5 text-muted">Xerox</div>
+                </div>
+                <div class="mt-4 pt-4 border-top">
+                    <p class="mb-3">Don't see your brand?</p>
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-outline-primary btn-sm">Contact Us to Check Compatibility</a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
